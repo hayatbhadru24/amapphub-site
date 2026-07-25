@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AM App Hub - Professional App Development</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #00f2fe;
+            --secondary: #4facfe;
+            --accent: #ff007f;
+            --dark-bg: #0b0f19;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-main: #ffffff;
+            --text-muted: #a0aec0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 242, 254, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(79, 172, 254, 0.05) 0%, transparent 40%);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--dark-bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        /* Header / Navbar */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 8%;
+            background: rgba(11, 15, 25, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 15px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #000;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 242, 254, 0.4);
+            color: #000;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 150px 8% 80px;
+            gap: 50px;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .badge {
+            background: rgba(0, 242, 254, 0.1);
+            color: var(--primary);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 50px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            color: var(--text-muted);
+            font-size: 17px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            max-width: 550px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 242, 254, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* Circular Live Animation Frame */
+        .hero-image-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .animated-avatar-container {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Rotating Animated Ring (Outside Boundary) */
+        .animated-avatar-container::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(transparent, var(--primary), var(--secondary), var(--accent), transparent);
+            animation: spinRing 4s linear infinite;
+            z-index: 1;
+        }
+
+        /* Pulsing Glow behind the circle */
+        .animated-avatar-container::after {
+            content: '';
+            position: absolute;
+            width: 98%;
+            height: 98%;
+            border-radius: 50%;
+            background: conic-gradient(transparent, var(--primary), var(--secondary), var(--accent), transparent);
+            filter: blur(15px);
+            opacity: 0.7;
+            animation: spinRing 4s linear infinite;
+            z-index: 0;
+        }
+
+        /* Inside container masking the border line */
+        .avatar-inner {
+            position: absolute;
+            width: calc(100% - 10px); /* 5px Border Width */
+            height: calc(100% - 10px);
+            background: var(--dark-bg);
+            border-radius: 50%;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Circular Portrait Image */
+        .avatar-inner img {
+            width: 105%;
+            height: 105%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        @keyframes spinRing {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Services / Apps Section */
+        section {
+            padding: 100px 8%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .section-header h2 span {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .app-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: 0.4s ease;
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .app-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 242, 254, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.08);
+        }
+
+        .app-icon {
+            font-size: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .app-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .app-card p {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        .app-card .order-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .app-card:hover .order-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #000;
+            border-color: transparent;
+            font-weight: 600;
+        }
+
+        /* Estimator Section */
+        .calculator-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 40px;
+            border-radius: 24px;
+            backdrop-filter: blur(10px);
+        }
+
+        .calc-group {
+            margin-bottom: 25px;
+        }
+
+        .calc-group label {
+            display: block;
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .calc-select {
+            width: 100%;
+            padding: 12px 18px;
+            background: rgba(11, 15, 25, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-main);
+            font-size: 15px;
+            outline: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .calc-select:focus {
+            border-color: var(--primary);
+        }
+
+        .price-display {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 242, 254, 0.05);
+            border-radius: 15px;
+            border: 1px dashed rgba(0, 242, 254, 0.3);
+            margin-top: 30px;
+        }
+
+        .price-val {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* Contact Section */
+        .contact-box {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 15px;
+            text-decoration: none;
+            color: var(--text-main);
+            transition: 0.3s;
+        }
+
+        .contact-info-item:hover {
+            transform: translateX(5px);
+            border-color: rgba(0, 242, 254, 0.3);
+            background: rgba(0, 242, 254, 0.02);
+        }
+
+        .contact-info-item i {
+            font-size: 24px;
+            color: var(--primary);
+        }
+
+        .contact-info-item h4 {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .contact-info-item p {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .socials-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .social-link-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-main);
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .social-link-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .social-link-card.yt:hover {
+            border-color: #ff0000;
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.15);
+        }
+
+        .social-link-card.tg:hover {
+            border-color: #0088cc;
+            box-shadow: 0 5px 15px rgba(0, 136, 204, 0.15);
+        }
+
+        .social-link-card.wa-ch:hover {
+            border-color: #25d366;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.15);
+        }
+
+        .social-link-card i {
+            font-size: 32px;
+        }
+
+        .social-link-card.yt i { color: #ff0000; }
+        .social-link-card.tg i { color: #0088cc; }
+        .social-link-card.wa-ch i { color: #25d366; }
+
+        /* Footer */
+        footer {
+            background: #060910;
+            border-top: 1px solid var(--border-color);
+            padding: 30px;
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 120px;
+                gap: 30px;
+            }
+
+            .hero-content p {
+                margin: 0 auto 30px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            header {
+                padding: 15px 5%;
+            }
+
+            nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-cubes"></i> AM App Hub
+        </div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#apps">Apps</a>
+            <a href="#estimator">Estimator</a>
+            <a href="#contact" class="nav-btn">Contact Me</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="badge"><i class="fa-solid fa-code"></i> Professional App Developer</span>
+            <h1>Develop Your Custom <br><span>Android Apps</span> Today</h1>
+            <p>Main choti aur darmiyani scale ki behtareen Android apps banta hon. Agar aapko apne business, shop ya kisi aur zati istemal ke liye app banwani hai, to mujhse rabta karein!</p>
+            
+            <div class="hero-buttons">
+                <a href="https://wa.me/923497718755" class="btn btn-primary" target="_blank">
+                    <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+                </a>
+                <a href="https://t.me/amapphub" class="btn btn-secondary" target="_blank">
+                    <i class="fa-brands fa-telegram"></i> Telegram Chat
+                </a>
+            </div>
+        </div>
+        
+        <!-- Updated Circular Photo with Live Spinning Border Frame -->
+        <div class="hero-image-container">
+            <div class="animated-avatar-container">
+                <div class="avatar-inner">
+                    <!-- Base picture loaded from local with fallback -->
+                    <img src="myphoto.jpg" alt="AM App Hub Owner Photo" onerror="this.src='https://via.placeholder.com/320x320?text=AM+App+Hub'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Apps Catalog Section -->
+    <section id="apps">
+        <div class="section-header">
+            <h2>Apps <span>We Can Build</span></h2>
+            <p>Aap inme se kisi bhi kisam ki app mujhse banwa sakte hain</p>
+        </div>
+
+        <div class="apps-grid">
+            <div class="app-card">
+                <div>
+                    <div class="app-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                    <h3>Quiz App</h3>
+                    <p>GK, Education ya tests ke liye behtareen quiz apps.</p>
+                </div>
+                <a href="https://wa.me/923497718755?text=Hello,%20I%20want%20to%20order%20a%20Quiz%20App" class="order-btn" target="_blank">Order Now</a>
+            </div>
+
+            <div class="app-card">
+                <div>
+                    <div class="app-icon"><i class="fa-solid fa-comments"></i></div>
+                    <h3>Chat App</h3>
+                    <p>Realtime messaging aur group chat application.</p>
+                </div>
+                <a href="https://wa.me/923497718755?text=Hello,%20I%20want%20to%20order%20a%20Chat%20App" class="order-btn" target="_blank">Order Now</a>
+            </div>
+
+            <div class="app-card">
+                <div>
+                    <div class="app-icon"><i class="fa-solid fa-school"></i></div>
+                    <h3>School App</h3>
+                    <p>Syllabus, notices aur homework check karne ke liye.</p>
+                </div>
+                <a href="https://wa.me/923497718755?text=Hello,%20I%20want%20to%20order%20a%20School%20App" class="order-btn" target="_blank">Order Now</a>
+            </div>
+
+            <div class="app-card">
+                <div>
+                    <div class="app-icon"><i class="fa-solid fa-wallet"></i></div>
+                    <h3>Earning App</h3>
+                    <p>Task completion aur user points tracking system ke sath.</p>
+                </div>
+                <a href="https://wa.me/923497718755?text=Hello,%20I%20want%20to%20order%20an%20Earning%20App" class="order-btn" target="_blank">Order Now</a>
+            </div>
+
+            <div class="app-card">
+                <div>
+                    <div class="app-icon"><i class="fa-solid fa-briefcase"></i></div>
+                    <h3>Business App</h3>
+                    <p>Aapke chote ya bade business ko online le jane ke liye.</p>
+                </div>
+                <a href="https://wa.me/923497718755?text=Hello,%20I%20want%20to%20order%20a%20Business%20App" class="order-btn" target="_blank">Order Now</a>
+            </div>
+
+            <div class="app-card">
+                <div>
+                    <div class="app-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3>VPN App</h3>
+                    <p>Secure connection aur block sites access ke liye.</p>
+                </div>
+                <a href="https://wa.me/923497718755?text=Hello,%20I%20want%20to%20order%20a%20VPN%20App" class="order-btn" target="_blank">Order Now</a>
+            </div>
+
+            <div class="app-card">
+                <div>
+                    <div class="app-icon"><i class="fa-solid fa-download"></i></div>
+                    <h3>Video Downloader</h3>
+                    <p>Social media se videos download karne ke liye.</p>
+                </div>
+                <a href="https://wa.me/923497718755?text=Hello,%20I%20want%20to%20order%20a%20Video%20Downloader%20App" class="order-btn" target="_blank">Order Now</a>
+            </div>
+
+            <div class="app-card">
+                <div>
+                    <div class="app-icon"><i class="fa-solid fa-store"></i></div>
+                    <h3>Shop App</h3>
+                    <p>Local shops ke items dikhane aur orders lene ke liye.</p>
+                </div>
+                <a href="https://wa.me/923497718755?text=Hello,%20I%20want%20to%20order%20a%20Shop%20App" class="order-btn" target="_blank">Order Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Cost Estimator Section -->
+    <section id="estimator" style="background: rgba(255, 255, 255, 0.01); border-top: 1px solid var(--border-color);">
+        <div class="section-header">
+            <h2>Calculate <span>Estimated Price</span></h2>
+            <p>Apni pasand ki features select karein aur budget andaza lagayein</p>
+        </div>
+
+        <div class="calculator-container">
+            <div class="calc-group">
+                <label><i class="fa-solid fa-cubes"></i> Select App Type:</label>
+                <select id="appType" class="calc-select" onchange="calculatePrice()">
+                    <option value="basic">Basic Utility App (Simple Features)</option>
+                    <option value="medium" selected>Medium Business App (Standard Features)</option>
+                    <option value="pro">Pro Scale App (Admin Panel / Database)</option>
+                </select>
+            </div>
+
+            <div class="calc-group">
+                <label><i class="fa-solid fa-gears"></i> Additional Features:</label>
+                <select id="appFeatures" class="calc-select" onchange="calculatePrice()">
+                    <option value="0">Standard UI only</option>
+                    <option value="1500">Add Push Notifications (+ Rs 1,500)</option>
+                    <option value="3000">Add Online Database Storage (+ Rs 3,000)</option>
+                    <option value="5000">Add Premium Animations & Ads integration (+ Rs 5,000)</option>
+                </select>
+            </div>
+
+            <div class="price-display">
+                <div class="price-val" id="estimatedPrice">Calculating...</div>
+                <p style="font-size: 13px; margin-bottom: 15px; color: var(--text-muted);">Yeh price andazan hai, final rabtay par badli ja sakti hai.</p>
+                <a id="calcOrderBtn" href="#" target="_blank" class="btn btn-primary" style="padding: 10px 22px; font-size: 14px;">
+                    <i class="fa-brands fa-whatsapp"></i> Discuss This Budget
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="border-top: 1px solid var(--border-color);">
+        <div class="section-header">
+            <h2>Get In <span>Touch</span></h2>
+            <p>Rabta karne ke liye niche diye gaye zariye istemal karein</p>
+        </div>
+
+        <div class="contact-box">
+            <!-- Direct Connections -->
+            <div class="contact-info">
+                <a href="tel:03497718755" class="contact-info-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <h4>Primary Contact Number</h4>
+                        <p>03497718755</p>
+                    </div>
+                </a>
+
+                <a href="tel:03443285679" class="contact-info-item">
+                    <i class="fa-solid fa-phone-volume"></i>
+                    <div>
+                        <h4>Secondary Contact Number</h4>
+                        <p>03443285679</p>
+                    </div>
+                </a>
+
+                <a href="https://wa.me/923497718755" target="_blank" class="contact-info-item">
+                    <i class="fa-brands fa-whatsapp" style="color: #25D366;"></i>
+                    <div>
+                        <h4>Message on WhatsApp</h4>
+                        <p>+92 349 7718755</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Social Links / Channels -->
+            <div class="socials-grid">
+                <a href="https://www.youtube.com/@AMapphub" target="_blank" class="social-link-card yt">
+                    <i class="fa-brands fa-youtube"></i>
+                    <h3>YouTube</h3>
+                    <p style="font-size: 12px; color: var(--text-muted);">Subscribe Channel</p>
+                </a>
+
+                <a href="https://t.me/amapphub" target="_blank" class="social-link-card tg">
+                    <i class="fa-brands fa-telegram"></i>
+                    <h3>Telegram</h3>
+                    <p style="font-size: 12px; color: var(--text-muted);">Join Community</p>
+                </a>
+
+                <a href="https://whatsapp.com/channel/0029Vb8xPev5kg75qMbbZ60j" target="_blank" class="social-link-card wa-ch" style="grid-column: span 2;">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <h3>WhatsApp Channel</h3>
+                    <p style="font-size: 12px; color: var(--text-muted);">Latest Updates & News</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 AM APP HUB | Designed Specially For You | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        // Price Calculation Script
+        function calculatePrice() {
+            const appType = document.getElementById('appType').value;
+            const extraFeatures = parseInt(document.getElementById('appFeatures').value);
+            
+            let basePrice = 0;
+            let typeName = "";
+            
+            if (appType === 'basic') {
+                basePrice = 4000;
+                typeName = "Basic Utility App";
+            } else if (appType === 'medium') {
+                basePrice = 8000;
+                typeName = "Medium Business App";
+            } else if (appType === 'pro') {
+                basePrice = 15000;
+                typeName = "Pro Scale App";
+            }
+            
+            const totalPrice = basePrice + extraFeatures;
+            
+            document.getElementById('estimatedPrice').innerText = "Rs. " + totalPrice.toLocaleString() + "/-";
+            
+            const messageText = `Hi, I estimated my app cost using your website. Type: ${typeName}, Extra features selected. Estimate is Rs. ${totalPrice.toLocaleString()}. Let's discuss!`;
+            const encodedMessage = encodeURIComponent(messageText);
+            document.getElementById('calcOrderBtn').href = `https://wa.me/923497718755?text=${encodedMessage}`;
+        }
+
+        window.onload = function() {
+            calculatePrice();
+        };
+    </script>
+</body>
+</html>
